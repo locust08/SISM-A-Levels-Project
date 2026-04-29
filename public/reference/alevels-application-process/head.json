@@ -1,0 +1,186 @@
+{
+  "title": "Application Process (A Levels) | Soka International School MalaysiaSoka International School Malaysia",
+  "metas": [
+    {
+      "charset": "UTF-8"
+    },
+    {
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "http-equiv": "X-UA-Compatible",
+      "content": "ie=edge"
+    },
+    {
+      "name": "author",
+      "content": "FOREFRONT"
+    },
+    {
+      "name": "copyright",
+      "content": "Soka International School Malaysia"
+    },
+    {
+      "name": "robots",
+      "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    },
+    {
+      "property": "og:locale",
+      "content": "en_US"
+    },
+    {
+      "property": "og:type",
+      "content": "article"
+    },
+    {
+      "property": "og:title",
+      "content": "Application Process (A Levels) | Soka International School Malaysia"
+    },
+    {
+      "property": "og:url",
+      "content": "http://sism.edu.my/alevels-application_process"
+    },
+    {
+      "property": "og:site_name",
+      "content": "Soka International School Malaysia"
+    },
+    {
+      "property": "article:modified_time",
+      "content": "2026-04-10T00:51:21+00:00"
+    },
+    {
+      "property": "og:image",
+      "content": "http://sism.edu.my/wp-content/uploads/2025/12/website-banner-6.png"
+    },
+    {
+      "property": "og:image:width",
+      "content": "2048"
+    },
+    {
+      "property": "og:image:height",
+      "content": "571"
+    },
+    {
+      "property": "og:image:type",
+      "content": "image/png"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "facebook-domain-verification",
+      "content": "ges0j9alxisq5mqnt8eryoheo4x37o"
+    }
+  ],
+  "links": [
+    {
+      "rel": "canonical",
+      "href": "https://sism.edu.my/alevels-application_process"
+    },
+    {
+      "rel": "stylesheet",
+      "id": "wp-block-library-css",
+      "href": "https://sism.edu.my/wp-includes/css/dist/block-library/style.min.css?ver=6.3.2",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "rel": "stylesheet",
+      "id": "tablepress-default-css",
+      "href": "https://sism.edu.my/wp-content/plugins/tablepress/css/default.min.css?ver=1.14",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "rel": "stylesheet",
+      "id": "tablepress-responsive-tables-css",
+      "href": "https://sism.edu.my/wp-content/plugins/tablepress-responsive-tables/css/tablepress-responsive.min.css?ver=1.8",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "rel": "https://api.w.org/",
+      "href": "https://sism.edu.my/wp-json/"
+    },
+    {
+      "rel": "alternate",
+      "type": "application/json",
+      "href": "https://sism.edu.my/wp-json/wp/v2/pages/8028"
+    },
+    {
+      "rel": "EditURI",
+      "type": "application/rsd+xml",
+      "title": "RSD",
+      "href": "https://sism.edu.my/xmlrpc.php?rsd"
+    },
+    {
+      "rel": "shortlink",
+      "href": "https://sism.edu.my/?p=8028"
+    },
+    {
+      "rel": "alternate",
+      "type": "application/json+oembed",
+      "href": "https://sism.edu.my/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fsism.edu.my%2Falevels-application_process"
+    },
+    {
+      "rel": "alternate",
+      "type": "text/xml+oembed",
+      "href": "https://sism.edu.my/wp-json/oembed/1.0/embed?url=http%3A%2F%2Fsism.edu.my%2Falevels-application_process&format=xml"
+    },
+    {
+      "rel": "apple-touch-icon",
+      "sizes": "180x180",
+      "href": "https://sism.edu.my/wp-content/themes/sism-full/img/favicon/favicon.png"
+    },
+    {
+      "rel": "icon",
+      "type": "image/png",
+      "sizes": "32x32",
+      "href": "https://sism.edu.my/wp-content/themes/sism-full/img/favicon/favicon-32x32.png"
+    },
+    {
+      "rel": "icon",
+      "type": "image/png",
+      "sizes": "16x16",
+      "href": "https://sism.edu.my/wp-content/themes/sism-full/img/favicon/favicon-16x16.png"
+    },
+    {
+      "defer": "",
+      "rel": "preload",
+      "as": "font",
+      "href": "https://sism.edu.my/wp-content/themes/sism-full/fonts/Avenir-Black.ttf",
+      "crossorigin": "",
+      "type": "font/ttf"
+    },
+    {
+      "defer": "",
+      "rel": "preload",
+      "as": "font",
+      "href": "https://sism.edu.my/wp-content/themes/sism-full/fonts/Avenir-Book.ttf",
+      "crossorigin": "",
+      "type": "font/ttf"
+    },
+    {
+      "defer": "",
+      "rel": "preload",
+      "as": "font",
+      "href": "https://sism.edu.my/wp-content/themes/sism-full/fonts/Timeless.ttf",
+      "crossorigin": "",
+      "type": "font/ttf"
+    },
+    {
+      "defer": "",
+      "rel": "preload",
+      "as": "font",
+      "href": "https://sism.edu.my/wp-content/themes/sism-full/fonts/Timeless-Bold.ttf",
+      "crossorigin": "",
+      "type": "font/ttf"
+    },
+    {
+      "defer": "",
+      "rel": "stylesheet",
+      "href": "https://sism.edu.my/wp-content/themes/sism-full/css/main.css?v=1772678253"
+    }
+  ]
+}

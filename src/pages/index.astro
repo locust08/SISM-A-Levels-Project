@@ -1,0 +1,263 @@
+---
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const baseDir = path.join(process.cwd(), 'public', 'reference', "home");
+const head = JSON.parse(await fs.readFile(path.join(baseDir, 'head.json'), 'utf8'));
+const sourceUrl = "https://alevels.sism.edu.my/";
+const routeMap = {
+  "https://alevels.sism.edu.my/": "/",
+  "https://sism.edu.my/alevel-fees": "/alevel-fees",
+  "https://sism.edu.my/alevels-application_process": "/alevels-application-process",
+  "https://alevels.sism.edu.my": "/",
+  "http://sism.edu.my/alevel-fees": "/alevel-fees",
+  "http://sism.edu.my/alevels-application_process": "/alevels-application-process",
+  "https://sism.edu.my/alevels-application-process": "/alevels-application-process",
+  "http://sism.edu.my/alevels-application-process": "/alevels-application-process"
+};
+const framePath = '/reference/home/index.html';
+const showAlevelsNav = false;
+---
+
+<html>
+  <head>
+    <title>{head.title}</title>
+    {head.metas?.map((meta) => <meta {...meta} />)}
+    {head.links?.map((link) => <link {...link} />)}
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+      }
+
+      body.has-alevels-nav {
+        padding-top: 96px !important;
+        box-sizing: border-box !important;
+        background: #233e82;
+      }
+
+      .alevels-nav {
+        position: fixed !important;
+        inset: 0 0 auto !important;
+        z-index: 10 !important;
+        width: 100% !important;
+        height: 96px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 34px;
+        padding: 0 clamp(22px, 7vw, 132px);
+        background: rgba(35, 62, 130, 0.96);
+        box-shadow: 0 12px 28px rgba(13, 26, 62, 0.18);
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+
+      .alevels-nav__brand {
+        margin-right: auto;
+        color: #f7eb12;
+        font-size: 18px;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .alevels-nav__link {
+        color: #fff;
+        font-size: 18px;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .alevels-nav__link[aria-current="page"] {
+        color: #f7eb12;
+      }
+
+      .alevels-nav__apply {
+        color: #f7eb12;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100vh;
+        border: 0;
+        display: block;
+      }
+
+      body.has-alevels-nav iframe {
+        height: calc(100vh - 96px) !important;
+      }
+
+      @media (max-width: 820px) {
+        body.has-alevels-nav {
+          padding-top: 132px !important;
+        }
+
+        .alevels-nav {
+          height: 132px !important;
+          align-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 14px 22px;
+          padding: 18px 20px;
+        }
+
+        .alevels-nav__brand {
+          flex-basis: 100%;
+          font-size: 17px;
+        }
+
+        .alevels-nav__link {
+          font-size: 15px;
+        }
+
+        body.has-alevels-nav iframe {
+          height: calc(100vh - 132px) !important;
+        }
+      }
+    </style>
+  </head>
+  <body class:list={[showAlevelsNav && 'has-alevels-nav']}>
+    {showAlevelsNav && (
+      <nav class="alevels-nav" aria-label="A Levels">
+        <a class="alevels-nav__brand" href="/">SISM A Levels</a>
+        <a class="alevels-nav__link" href="/">Why SISM</a>
+        <a class="alevels-nav__link" href="/alevel-fees" aria-current={framePath.includes('alevel-fees') ? 'page' : undefined}>Fees</a>
+        <a class="alevels-nav__link" href="/alevels-application-process" aria-current={framePath.includes('alevels-application-process') ? 'page' : undefined}>Application Process</a>
+        <a class="alevels-nav__link" href="/#page-5">Boarding</a>
+        <a class="alevels-nav__link" href="/#page-6">Scholarship</a>
+        <a class="alevels-nav__link alevels-nav__apply" href="http://sism.openapply.com">Apply Now</a>
+      </nav>
+    )}
+    <iframe id="page-frame" src={framePath}></iframe>
+    <script is:inline>
+      const iframe = document.getElementById('page-frame');
+      const sourceUrlValue = "https://alevels.sism.edu.my/";
+      const routeMapValue = {
+  "https://alevels.sism.edu.my/": "/",
+  "https://sism.edu.my/alevel-fees": "/alevel-fees",
+  "https://sism.edu.my/alevels-application_process": "/alevels-application-process",
+  "https://alevels.sism.edu.my": "/",
+  "http://sism.edu.my/alevel-fees": "/alevel-fees",
+  "http://sism.edu.my/alevels-application_process": "/alevels-application-process",
+  "https://sism.edu.my/alevels-application-process": "/alevels-application-process",
+  "http://sism.edu.my/alevels-application-process": "/alevels-application-process"
+};
+      const showAlevelsNavValue = false;
+
+      const normalizeTarget = (href) => {
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) {
+          return null;
+        }
+
+        try {
+          const resolvedUrl = new URL(href, sourceUrlValue);
+          const pathname = resolvedUrl.pathname.replace(/\/+$/, '') || '/';
+          return resolvedUrl.origin + pathname;
+        } catch {
+          return null;
+        }
+      };
+
+      const localRouteForHref = (href) => {
+        const normalizedTarget = normalizeTarget(href);
+        if (!normalizedTarget) return null;
+        return routeMapValue[normalizedTarget] || null;
+      };
+
+      const rewriteLinks = (root) => {
+        const links = [
+          ...(root.matches?.('a[href]') ? [root] : []),
+          ...(root.querySelectorAll?.('a[href]') || []),
+        ];
+
+        links.forEach((link) => {
+          const linkText = (link.textContent || '').replace(/\s+/g, ' ').trim();
+          const href = link.getAttribute('href');
+          const localRoute =
+            /cambridge a levels school fees|^fees$/i.test(linkText)
+              ? '/alevel-fees'
+              : /application process/i.test(linkText)
+                ? '/alevels-application-process'
+                : localRouteForHref(href);
+          if (!localRoute) return;
+
+          if (link.getAttribute('href') !== localRoute) {
+            link.setAttribute('href', localRoute);
+          }
+
+          if (link.getAttribute('target') !== '_top') {
+            link.setAttribute('target', '_top');
+          }
+        });
+      };
+
+      const enhanceFrame = () => {
+        const iframeWindow = iframe.contentWindow;
+        const iframeDocument = iframe.contentDocument;
+        if (!iframeWindow || !iframeDocument) return;
+
+        if (showAlevelsNavValue && !iframeDocument.querySelector('style[data-alevels-nav-sync]')) {
+          const style = iframeDocument.createElement('style');
+          style.setAttribute('data-alevels-nav-sync', '');
+          style.textContent = `
+            .site-portal,
+            .site-navigation,
+            .nav-search,
+            .main-menu,
+            .nav-application.d-md-none {
+              display: none !important;
+              visibility: hidden !important;
+              opacity: 0 !important;
+              pointer-events: none !important;
+            }
+          `;
+          iframeDocument.head?.appendChild(style);
+        }
+
+        rewriteLinks(iframeDocument);
+
+        if (iframe.dataset.codexEnhanced === 'true') return;
+        iframe.dataset.codexEnhanced = 'true';
+
+        const observer = new iframeWindow.MutationObserver((mutations) => {
+          for (const mutation of mutations) {
+            if (mutation.type === 'attributes' && mutation.target.nodeType === iframeWindow.Node.ELEMENT_NODE) {
+              rewriteLinks(mutation.target);
+            }
+
+            mutation.addedNodes.forEach((node) => {
+              if (node.nodeType === iframeWindow.Node.ELEMENT_NODE) {
+                rewriteLinks(node);
+              }
+            });
+          }
+        });
+
+        if (iframeDocument.documentElement) {
+          observer.observe(iframeDocument.documentElement, {
+            attributes: true,
+            attributeFilter: ['href'],
+            childList: true,
+            subtree: true,
+          });
+        }
+
+        iframeDocument.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]');
+          if (!link) return;
+
+          const localRoute = localRouteForHref(link.getAttribute('href'));
+          if (!localRoute) return;
+
+          event.preventDefault();
+          window.location.assign(localRoute);
+        });
+      };
+
+      iframe?.addEventListener('load', enhanceFrame);
+      requestAnimationFrame(enhanceFrame);
+      setTimeout(enhanceFrame, 500);
+    </script>
+  </body>
+</html>
